@@ -1,0 +1,79 @@
+﻿<Window x:Class="MTPuneetShetty.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MTPuneetShetty"
+        mc:Ignorable="d"
+        Title="Library Management System" Height="500" Width="900">
+    <Grid Margin="10">
+        <Label Content="Library Management System" HorizontalAlignment="Center" Margin="0,10,0,0" VerticalAlignment="Top" FontWeight="Bold" FontSize="22"/>
+
+        <GroupBox Header="Add New Library Item" FontWeight="Bold" Margin="10,46,551,132">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <Label Content="Title:" Width="80"/>
+                    <TextBox x:Name="BookTitleTB" Width="200"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <Label Content="Author:" Width="80"/>
+                    <TextBox x:Name="TB1" Width="200"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <Label Content="Year:" Width="80"/>
+                    <TextBox x:Name="TB2" Width="200"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <Label Content="ISBN:" Width="80"/>
+                    <TextBox x:Name="TB3" Width="200"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <Label Content="Type:" Width="80"/>
+                    <ComboBox x:Name="ItemTypeCB" Width="120" SelectionChanged="ItemTypeCB_SelectionChanged">
+                        <ComboBoxItem Content="Book"/>
+                        <ComboBoxItem Content="Magazine"/>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <Label x:Name="lblPagesOrIssue" Content="Pages:" Width="80"/>
+                    <TextBox x:Name="PagesOrIssueTB" Width="200"/>
+                </StackPanel>
+                <Button Content="Add Item" Name="AddItem" Click="Add_Click" Width="100" Margin="0,10,0,0"/>
+            </StackPanel>
+        </GroupBox>
+        <GroupBox Header="Library Items" FontWeight="Bold" Margin="630,46,10,204">
+            <ListBox x:Name="addLB" Margin="5"/>
+        </GroupBox>
+
+        
+        <GroupBox Header="Borrow and Return" FontWeight="Bold" Margin="329,54,232,266">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <Label Content="ISBN:" Width="80"/>
+                    <TextBox x:Name="iSBNTB" Width="200"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <Button Content="Borrow Item" Name="BorrowItem" Click="Borrow_Click" Width="100"/>
+                    <Button Content="Return Item" Name="ReturnItem" Click="Return_Click" Width="100" Margin="10,0,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+        <GroupBox Header="Borrowed Items" FontWeight="Bold" Margin="630,260,10,60">
+            <ListBox x:Name="borrowReturnLB" Margin="5"/>
+        </GroupBox>
+
+        
+        <GroupBox Header="Search By Author" FontWeight="Bold" Margin="10,370,473,10">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <Label Content="Author:" Width="80"/>
+                    <TextBox x:Name="authorTB" Width="200"/>
+                    <Button Content="Search" Name="Search" Click="Search_Click" Width="80" Margin="10,0,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+        <GroupBox Header="Search Results" FontWeight="Bold" Margin="640,370,0,10">
+            <ListBox x:Name="searchLB" Margin="5"/>
+        </GroupBox>
+    </Grid>
+</Window>
